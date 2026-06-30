@@ -1,0 +1,27 @@
+apiVersion: constraints.gatekeeper.sh/v1beta1
+kind: K8sAllowedRepos
+metadata:
+  name: allowed-image-repos
+spec:
+  enforcementAction: dryrun # Switch to deny after verifying all workloads comply
+  match:
+    kinds:
+      - apiGroups: [""]
+        kinds: ["Pod"]
+      - apiGroups: ["apps"]
+        kinds: ["Deployment", "StatefulSet", "DaemonSet"]
+    excludedNamespaces:
+      - kube-system
+      - gatekeeper-system
+      - argocd
+      - monitoring
+      - trivy-system
+  parameters:
+    repos:
+      # Your ECR registry
+      - "<ACCOUNT_ID>.dkr.ecr.ap-south-1.amazonaws.com/"
+      # Allowed public registries
+      - "nginx"
+      - "docker.io/library/"
+      - "quay.io/"
+      - "ghcr.io/"

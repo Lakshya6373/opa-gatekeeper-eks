@@ -1,0 +1,33 @@
+replicas: 3
+
+auditInterval: 60
+auditMatchKindOnly: false
+constraintViolationsLimit: 20
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 256Mi
+  limits:
+    cpu: 500m
+    memory: 512Mi
+
+audit:
+  resources:
+    requests:
+      cpu: 100m
+      memory: 256Mi
+    limits:
+      cpu: 500m
+      memory: 512Mi
+
+# Exempt namespaces from all constraints
+exemptNamespaces:
+  - kube-system
+  - kube-public
+  - kube-node-lease
+  - gatekeeper-system
+  - argocd
+
+# Enable mutation webhooks (modify resources to comply)
+mutatingWebhookEnabled: true

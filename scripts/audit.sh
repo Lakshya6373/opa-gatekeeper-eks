@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+echo "[audit] Checking constraint violations..."
+echo ""
+echo "--- Block Privileged Containers ---"
+kubectl get k8sblockprivileged block-privileged-containers -o jsonpath='{.status.totalViolations}' 2>/dev/null && echo " violations" || echo "Not found"
+echo ""
+echo "--- Required Labels ---"
+kubectl get k8srequiredlabels require-standard-labels -o jsonpath='{.status.totalViolations}' 2>/dev/null && echo " violations" || echo "Not found"
+echo ""
+echo "--- Container Limits ---"
+kubectl get k8scontainerlimits require-resource-limits -o jsonpath='{.status.totalViolations}' 2>/dev/null && echo " violations" || echo "Not found"
+echo ""
+echo "--- Allowed Repos ---"
+kubectl get k8sallowedrepos allowed-image-repos -o jsonpath='{.status.totalViolations}' 2>/dev/null && echo " violations" || echo "Not found"
+echo ""
+echo "--- Block Latest Tag ---"
+kubectl get k8sblocklatestag block-latest-image-tag -o jsonpath='{.status.totalViolations}' 2>/dev/null && echo " violations" || echo "Not found"
+echo ""
+echo "--- Required Probes ---"
+kubectl get k8srequiredprobes require-health-probes -o jsonpath='{.status.totalViolations}' 2>/dev/null && echo " violations" || echo "Not found"
+echo ""
+echo "[audit] Full violation details:"
+kubectl get constraints -o wide

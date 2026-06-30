@@ -1,0 +1,12 @@
+# This pod should be REJECTED - no resource limits
+apiVersion: v1
+kind: Pod
+metadata:
+  name: test-no-limits
+  namespace: default
+spec:
+  containers:
+    - name: nginx
+      image: nginx:1.27-alpine
+      securityContext:
+        privileged: false

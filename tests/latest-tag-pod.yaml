@@ -1,0 +1,19 @@
+# This pod should be REJECTED - uses :latest tag
+apiVersion: v1
+kind: Pod
+metadata:
+  name: test-latest-tag
+  namespace: default
+spec:
+  containers:
+    - name: nginx
+      image: nginx:latest
+      resources:
+        requests:
+          cpu: 50m
+          memory: 64Mi
+        limits:
+          cpu: 100m
+          memory: 128Mi
+      securityContext:
+        privileged: false
